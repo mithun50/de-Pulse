@@ -1,0 +1,15 @@
+%% name: privacy-plan
+flowchart TD
+    PR["Patient profile<br/>ages, gender, district"] --> SH["Date shift<br/>keyed, plus or minus 30 to 365 days, never 0"]
+    PR --> AB{"10-year band shared by<br/>k_patients (gender, band, district)?"}
+    AB -->|"yes"| B10["10-year band"]
+    AB -->|"no"| B20["20-year band"]
+    B10 --> LOC{"Fewer than location.k_patients<br/>share (gender, band, district)?"}
+    B20 --> LOC
+    LOC -->|"yes"| ST["Publish the state"]
+    LOC -->|"no"| DI["Publish the district"]
+    PR --> RV{"Diagnosis or procedure shared by<br/>max_profiles_rare or fewer patients?"}
+    RV -->|"yes"| CH["ICD-10 chapter or<br/>generic category"]
+    RV -->|"no"| EXV["Kept exactly"]
+    ST --> KC["Widen bands so k_condition patients<br/>with the same published condition<br/>fit each other's demographics"]
+    DI --> KC

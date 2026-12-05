@@ -1,0 +1,10 @@
+%% name: rewrite-gate
+flowchart TD
+    W["Rewritten file text"] --> G1{"Gate scan:<br/>any ledger value left?"}
+    G1 -->|"no"| J{"JSON or FHIR still valid?"}
+    G1 -->|"yes"| RED["Redact hits"]
+    RED --> G2{"Second scan:<br/>still dirty?"}
+    G2 -->|"yes"| Q["Quarantine:<br/>residual_pii"]
+    G2 -->|"no"| J
+    J -->|"yes"| OUT["Write to sanitized/<br/>UTF-8"]
+    J -->|"no"| H["Quarantine:<br/>handler_error"]

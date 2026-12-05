@@ -1,0 +1,13 @@
+%% name: key-schedule
+flowchart LR
+    S["DEPULSE_SECRET<br/>read once, removed from env"] --> H["HKDF-SHA256<br/>salt depulse-hkdf-salt-v1"]
+    V["DEPULSE_VAULT_KEY<br/>optional"] -.->|"if set, used instead"| HV["HKDF-SHA256"]
+    S --> HV
+    H -->|"pseudonym-v1"| KP["K_psn"]
+    H -->|"date-shift-v1"| KS["K_shift"]
+    H -->|"filename-code-v1"| KN["K_name"]
+    HV -->|"quarantine-vault-v1"| KV["K_vault"]
+    KP --> P["Pseudonyms<br/>PSN- + 8 letters of<br/>HMAC(K_psn, cluster key)"]
+    KS --> D["Date shift per patient<br/>plus or minus 30 to 365 days"]
+    KN --> N["Opaque codes<br/>file names, REC- tokens"]
+    KV --> Q["Wraps each quarantined<br/>file's own AES key"]

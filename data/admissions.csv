@@ -1,0 +1,6 @@
+ip_number,uhid,patient_name,age,gender,admitted_on,discharged_on,ward,bed,admitting_diagnosis,procedure,discharge_condition,emergency_contact,contact_phone,insurance_id
+IP/26/4401,BLR-305377,Syed Imran Pasha,47,M,20-11-2026,25-11-2026,Pulmonology ward,P-12,Acute exacerbation of COPD,Non-invasive ventilation,Improved,Sameer Pasha (son),8095512241,PMJAY-KA-0071184420
+IP/26/4402,BLR-305455,Venkatesh Rao K,70,M,12-11-2026,14-11-2026,Cardiac ICU,C-03,Chronic stable angina,PCI with drug eluting stent to LAD,Stable,Divya Rao (daughter),9448107760,STAR-HLT-55120938
+IP/26/4403,BLR-305588,Ananya Iyer,15,F,07-11-2026,11-11-2026,Paediatric ward,PD-21,Dengue fever with thrombocytopenia,IV fluids,Recovered,Subramanian Iyer (father),9611207730,
+IP/26/4404,BLR-305242,Shilpa Narayan,35,F,28-12-2026,02-01-2027,Labour room,LR-04,Gestational hypertension at term,Lower segment caesarean section,Mother and baby well,Kiran Narayan (husband),9900314490,PMJAY-KA-0071190057
+IP/26/4405,BLR-305512,Chinnappa,64,M,24-11-2026,30-11-2026,Nephrology ward,N-08,CKD stage 3 with fluid overload,Haemodialysis x 2,Improved,Ramaiah (relative),6361045530,PMJAY-KA-0071201163

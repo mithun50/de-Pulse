@@ -1,0 +1,9 @@
+%% name: sharing-release
+flowchart LR
+    R["Finished run"] --> C{"Reviewed in the console?<br/>files, patients"}
+    C -->|"not yet"| V["Review first"]
+    V --> C
+    C -->|"yes"| Z["Download release ZIP<br/>sanitized/, report.json, records.jsonl"]
+    Z --> S["Share with the research or<br/>public-health team"]
+    R --> Q[("quarantine/ and input/<br/>stay on this machine")]
+    R --> K[("Secret stays with<br/>the hospital")]

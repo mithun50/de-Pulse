@@ -1,0 +1,74 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Unit and end-to-end tests
+        run: python -m pytest -q
+      - name: Quality gate on the practice data
+        run: python tools/ci_gate.py --input practice/dev/input --truth practice/dev/truth/truth.json
+      - name: Quality gate on held-out chaos variants
+        run: |
+          python tools/chaos_gen.py --kit practice --out chaos --seed 7
+          python tools/ci_gate.py --input chaos/7/input --truth chaos/7/truth/truth.json
+          python tools/chaos_gen.py --kit practice --out chaos --seed 11 --variants names,headers,ids
+          python tools/ci_gate.py --input chaos/11/input --truth chaos/11/truth/truth.json
+      - name: Quality gate on twenty more chaos seeds (21-40)
+        # Seeds 7 and 11 were used while developing, so they no longer measure generalization
+        # on their own; seeds 21-40 exposed header and label gaps they had hidden.
+        run: |
+          for s in $(seq 21 40); do
+            python tools/chaos_gen.py --kit practice --out chaos --seed "$s" > /dev/null
+            python tools/ci_gate.py --input "chaos/$s/input" --truth "chaos/$s/truth/truth.json"
+            rm -rf "chaos/$s"
+          done
+      - name: Adversarial set (tweaked PII, encoded payloads, hostile files) must not leak
+        run: |
+          python tools/adversarial_gen.py --kit practice --out adv --seed 3
+          DEPULSE_SECRET=ci python main.py --input adv/3/input --output out_adv
+          python tools/adversarial_gen.py --verify out_adv --truth adv/3/truth/truth.json --input adv/3/input
+      - name: Determinism (same secret, same bytes; new secret, new pseudonyms)
+        run: |
+          DEPULSE_SECRET=ci-a python main.py --input practice/dev/input --output out_det1 > /dev/null
+          DEPULSE_SECRET=ci-a python main.py --input practice/dev/input --output out_det2 > /dev/null
+          DEPULSE_SECRET=ci-b python main.py --input practice/dev/input --output out_det3 > /dev/null
+          diff -r out_det1/sanitized out_det2/sanitized
+          diff -q out_det1/records.jsonl out_det2/records.jsonl
+          ! diff -q out_det1/records.jsonl out_det3/records.jsonl
+
+  runtime-only-install:
+    # A hospital install gets requirements.txt only: make sure the pipeline runs with nothing else.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Run with runtime requirements only (the pipeline blocks its own sockets)
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+          DEPULSE_SECRET=ci .venv/bin/python main.py --input practice/dev/input --output /tmp/out
+          .venv/bin/python practice/validate_output.py --input practice/dev/input --output /tmp/out
+          cat /tmp/out/report.json | python -c "import json,sys; r=json.load(sys.stdin); print(r['counts'], r['timing'], r['resources'])"

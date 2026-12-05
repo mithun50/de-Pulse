@@ -1,0 +1,28 @@
+%% name: components
+flowchart TB
+    subgraph WEB["depulse_web (local console)"]
+        APP["app.py<br/>FastAPI routes"] --> JOBS["jobs.py<br/>JobStore, runs/ui"]
+        APP --> ANA["analysis.py<br/>pairing, diff, patients"]
+        JOBS --> EVAL["evaluate.py<br/>answer key and attack"]
+        STATIC["static/<br/>index.html, app.js, app.css"]
+    end
+    subgraph CORE["depulse (pipeline)"]
+        CLI2["cli.py<br/>orchestration"] --> ING["ingest.py"]
+        CLI2 --> DET["detect/<br/>engine, patterns, names,<br/>fields, dates"]
+        CLI2 --> LNK["link.py"]
+        CLI2 --> PRV["privacy.py, rare.py"]
+        CLI2 --> RW["rewrite.py"]
+        CLI2 --> GT["gate.py"]
+        CLI2 --> CR["crypto.py, guard.py"]
+        DET --> LEX["lexicon.py, lexicon_data/,<br/>translit.py, textnorm.py"]
+        CLI2 --> POL["policy.py<br/>config/policy.yaml"]
+    end
+    subgraph DEV["practice and tools"]
+        PR[("practice/<br/>synthetic data, answer key,<br/>check_dev.py, validate_output.py")]
+        TL["tools/<br/>ci_gate, redteam, scorecard,<br/>chaos_gen, adversarial_gen, sweep"]
+    end
+    JOBS -->|"subprocess: main.py --progress"| CLI2
+    EVAL -->|"subprocess"| PR
+    EVAL -->|"subprocess"| TL
+    TL --> CLI2
+    TL --> PR

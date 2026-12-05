@@ -1,0 +1,9 @@
+{
+  "lab": "Lucknow City Hospital Laboratory",
+  "results": [
+    {"uhid": "LKO-552871", "patient": {"name": "Meena Kumari Yadav", "phone": "9415023876", "age": 47},
+     "test": "HbA1c", "value": 8.4, "unit": "%", "collected": "07-11-2026"},
+    {"uhid": "LKO-553017", "patient": {"name": "Nazia Parveen", "phone": "7398820145", "age": 29},
+     "test": "Haemoglobin", "value": 9.1, "unit": "g/dL", "collected": "05-11-2026"}
+  ]
+}

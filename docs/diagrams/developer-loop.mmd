@@ -1,0 +1,14 @@
+%% name: developer-loop
+flowchart TD
+    CH["Change code or policy"] --> T["pytest -q"]
+    T --> G["tools/ci_gate.py on practice data"]
+    G --> CG["tools/chaos_gen.py new seeds,<br/>then ci_gate on each"]
+    CG --> AG["tools/adversarial_gen.py,<br/>run, then --verify"]
+    AG --> RT["tools/redteam.py<br/>attack risk"]
+    RT --> SC["tools/scorecard.py<br/>full estimate"]
+    SC --> SW{"Policy change?"}
+    SW -->|"yes"| SP["tools/sweep.py<br/>privacy versus utility"]
+    SW -->|"no"| DONE["Commit"]
+    SP --> DONE
+    T -->|"fails"| CH
+    G -->|"leak or regression"| CH

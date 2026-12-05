@@ -1,0 +1,9 @@
+%% name: pipeline-stages
+flowchart LR
+    S0["Start<br/>guards, secret, policy"] --> S1["1 Ingest<br/>(ingest)"]
+    S1 --> S2["2 Learn<br/>(learn)"]
+    S2 --> S3["3 Detect<br/>(detect)"]
+    S3 --> S4["4 Evidence and link<br/>(link)"]
+    S4 --> S5["5 Privacy plan<br/>(privacy)"]
+    S5 --> S6["6 Propagate, rewrite,<br/>leak gate, write<br/>(rewrite)"]
+    S6 --> S7["7 report.json and<br/>records.jsonl<br/>(report)"]

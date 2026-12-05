@@ -1,0 +1,11 @@
+{
+  "about": "Every personal detail planted in samples/judges_demo (all invented), and medical values that must survive. Used by tools/check_planted.py.",
+  "personal_details": {
+    "names": ["Sunita", "Irfan", "Qureshi", "Priya", "Shukla", "Arjun", "Chauhan", "Neha", "Kushwaha", "Kamlesh", "Ramvati", "Lakhan", "Shabana", "Suresh", "Shiv Prasad", "रामवती", "शिव प्रसाद"],
+    "ids": ["LKO-771204", "LKO-771322", "LKO-771455", "LKO-771590", "LKO-771633", "LKO-771702", "BBK-20931", "BBK-21004", "IPD/26/1187", "91-2207-4415-6630", "PMJAY-UP-0094417731", "PMJAY-UP-0094418802", "STAR-HLT-88201457", "BQKPC4481M", "AKTPQ7712L"],
+    "phone_and_aadhaar_digits": ["9452013387", "8840127765", "9161048872", "9935501276", "7007318842", "7275019843", "6394027715", "9415528831", "8840127766", "482177301965", "639022145871", "771244063398", "552788102264", "814655320917"],
+    "address": ["Mohanlalganj", "Chinhat", "Vibhuti Khand", "Gomti Nagar", "Aliganj", "Hanuman Mandir", "Indira Nagar", "Dewa", "Nawabganj", "Bakshi Ka Talab", "बख्शी का तालाब", "226301", "226028", "226010", "226024", "226016", "225301", "226201", "Flat 4B"],
+    "birth_dates": ["14-03-1973", "02-09-1987", "21-06-1996", "11-01-1980", "05-12-2008", "1973-03-14"]
+  },
+  "medical_values": ["HbA1c", "8.1", "48,000/uL", "1,32,000/uL", "Tiotropium", "Ferrous ascorbate", "Iron sucrose", "SpO2 86%", "BP 150/90", "Serum ceruloplasmin", "38500", "phaco + IOL"]
+}

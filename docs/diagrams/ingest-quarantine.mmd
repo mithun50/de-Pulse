@@ -1,0 +1,35 @@
+%% name: ingest-quarantine
+flowchart TD
+    F["Next file"] --> L{"Link?"}
+    L -->|"yes"| QL["symlink"]
+    L -->|"no"| R{"Regular file?"}
+    R -->|"no"| QS["special_file"]
+    R -->|"yes"| RD{"Readable?"}
+    RD -->|"no"| QU["unreadable"]
+    RD -->|"yes"| SZ{"Larger than<br/>ingest.max_file_mb?"}
+    SZ -->|"yes"| QT["too_large"]
+    SZ -->|"no"| E{"Empty?"}
+    E -->|"yes"| QE["empty_file"]
+    E -->|"no"| MG{"Binary magic bytes<br/>(PDF, JPEG, PNG, ZIP...)?"}
+    MG -->|"yes"| QB["unsupported_binary"]
+    MG -->|"no"| DC{"Decodes as UTF-8, UTF-16<br/>or clean cp1252?"}
+    DC -->|"no"| QD["undecodable_text"]
+    DC -->|"yes"| CT{"More than 1% control<br/>characters?"}
+    CT -->|"yes"| QB
+    CT -->|"no"| ST{"Starts with a tag '<'?"}
+    ST -->|"yes"| QM["unsupported_markup"]
+    ST -->|"no"| EX{"Extension"}
+    EX -->|".json .fhir .geojson"| JS{"Starts with { or [ ,<br/>depth within limit,<br/>parses?"}
+    JS -->|"not JSON"| QJ["malformed_json"]
+    JS -->|"too deep"| QDP["too_deep"]
+    JS -->|"ok"| OKJ(["JSON document"])
+    EX -->|".csv .tsv .tab .psv"| CS{"Looks like JSON?"}
+    CS -->|"yes"| QF["format_mismatch"]
+    CS -->|"no"| CP{"CSV parses<br/>and has rows?"}
+    CP -->|"parse error"| QC["malformed_csv"]
+    CP -->|"no rows"| QE
+    CP -->|"ok"| OKC(["CSV or TSV table"])
+    EX -->|".xml .html .htm .pdf .jpg .jpeg .png"| QX["unsupported_format"]
+    EX -->|"anything else"| OT{"Looks like JSON with a<br/>non-text extension?"}
+    OT -->|"yes"| QF
+    OT -->|"no"| OKT(["Text note"])

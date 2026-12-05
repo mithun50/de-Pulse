@@ -1,0 +1,10 @@
+%% name: output-layout
+flowchart LR
+    O[("output folder")] --> S["sanitized/<br/>cleaned files, same folders<br/>and formats"]
+    O --> R["report.json<br/>every input file by SHA-256,<br/>status, counts"]
+    O --> J["records.jsonl<br/>one line per record:<br/>file, loc, patient"]
+    O --> Q["quarantine/<br/>encrypted held files<br/>and manifest.json"]
+    S --> REL(["The release<br/>to share"])
+    R --> REL
+    J --> REL
+    Q --> LOC(["Stays on<br/>this machine"])

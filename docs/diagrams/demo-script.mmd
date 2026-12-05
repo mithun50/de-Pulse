@@ -1,0 +1,10 @@
+%% name: demo-script
+flowchart TD
+    S1["1 Start the console<br/>python -m depulse_web --open"] --> S2["2 New run: practice data set,<br/>Generate a key, Run"]
+    S2 --> S3["3 Watch the stages finish"]
+    S3 --> S4["4 Overview: 200 files,<br/>identifiers by type, quarantine reasons"]
+    S4 --> S5["5 Files: open a discharge summary,<br/>show original against released"]
+    S5 --> S6["6 Privacy check: 0 leaked,<br/>attack chart raw against release"]
+    S6 --> S7["7 New run: samples/upload_demo.zip<br/>with a typed key"]
+    S7 --> S8["8 Patients: one invented patient joined<br/>across CSV, English note, Hindi note, lab JSON"]
+    S8 --> S9["9 Run the same ZIP again with the same key:<br/>same pseudonyms"]

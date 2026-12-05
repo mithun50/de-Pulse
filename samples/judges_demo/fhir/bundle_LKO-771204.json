@@ -1,0 +1,18 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {"resource": {"resourceType": "Patient", "id": "pat-1",
+      "identifier": [{"system": "https://lucknowcityhospital.example/uhid", "value": "LKO-771204"},
+                     {"system": "https://abdm.gov.in/abha", "value": "91-2207-4415-6630"}],
+      "name": [{"text": "Sunita Devi Verma", "family": "Verma", "given": ["Sunita", "Devi"]}],
+      "gender": "female", "birthDate": "1973-03-14",
+      "telecom": [{"system": "phone", "value": "+91 94520 13387"}],
+      "address": [{"line": ["House No. 18", "Mohanlalganj"], "district": "Lucknow", "state": "Uttar Pradesh", "postalCode": "226301"}]}},
+    {"resource": {"resourceType": "Condition", "id": "cond-1", "subject": {"reference": "Patient/pat-1"},
+      "code": {"text": "Type 2 diabetes mellitus", "coding": [{"system": "http://hl7.org/fhir/sid/icd-10", "code": "E11.9"}]},
+      "onsetDateTime": "2019-07-02"}},
+    {"resource": {"resourceType": "Observation", "id": "obs-1", "status": "final", "subject": {"reference": "Patient/pat-1"},
+      "code": {"text": "HbA1c"}, "effectiveDateTime": "2026-11-24", "valueQuantity": {"value": 8.1, "unit": "%"}}}
+  ]
+}

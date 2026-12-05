@@ -1,0 +1,7 @@
+visit_id,uhid,patient_name,age,visit_date,complaint,diagnosis,bp_mmhg,pulse,doctor
+V-30121,LKO-771204,Sunita Devi Verma,53,03-11-2026,Increased thirst and fatigue,Type 2 diabetes mellitus (E11.9),146/92,84,Dr. Anjali Mehrotra
+V-30122,LKO-771322,Mohd. Irfan Qureshi,39,04-11-2026,High fever 4 days with body ache,Dengue fever (A90),108/70,102,Dr. Rakesh Tandon
+V-30140,LKO-771455,Priya Shukla,30,06-11-2026,Weakness at 22 weeks pregnancy,Anaemia in pregnancy (O99.0),110/72,96,Dr. Shalini Agarwal
+V-30151,LKO-771590,Arjun Singh Chauhan,46,09-11-2026,Fall from bike; pain right wrist,Fracture of lower end of radius (S52.5),128/84,88,Dr. Vivek Saxena
+V-30158,LKO-771633,Neha Kushwaha,17,10-11-2026,Tremors and jaundice,Wilson disease (E83.0),118/76,90,Dr. Anjali Mehrotra
+V-30177,LKO-771204,Sunita Devi Verma,53,24-11-2026,Follow-up sugar review,Type 2 diabetes mellitus with hypertension (E11.9; I10),138/88,80,Dr. Anjali Mehrotra

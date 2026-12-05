@@ -1,0 +1,12 @@
+{
+  "lab": "Lucknow City Hospital Central Laboratory",
+  "report_date": "26-11-2026",
+  "results": [
+    {"uhid": "LKO-771204", "patient": {"name": "Sunita Devi Verma", "mobile": "9452013387", "age": 53, "gender": "F"},
+     "collected": "24-11-2026", "tests": [{"test": "HbA1c", "value": 8.1, "unit": "%"}, {"test": "Fasting blood sugar", "value": 168, "unit": "mg/dL"}]},
+    {"uhid": "LKO-771322", "patient": {"name": "Mohd. Irfan Qureshi", "mobile": "8840127765", "age": 39, "gender": "M"},
+     "collected": "04-11-2026", "tests": [{"test": "Platelet count", "value": 48000, "unit": "/uL"}, {"test": "NS1 antigen", "value": "Positive", "unit": ""}]},
+    {"uhid": "LKO-771633", "patient": {"name": "Neha Kushwaha", "mobile": "7007318842", "age": 17, "gender": "F"},
+     "collected": "10-11-2026", "tests": [{"test": "Serum ceruloplasmin", "value": 9, "unit": "mg/dL"}, {"test": "24h urine copper", "value": 210, "unit": "ug/day"}]}
+  ]
+}

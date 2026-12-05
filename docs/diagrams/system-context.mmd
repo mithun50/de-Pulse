@@ -1,0 +1,10 @@
+%% name: system-context
+flowchart LR
+    OP(["Hospital operator"]) -->|"uses a browser on the same machine"| UI["Web console<br/>depulse_web, 127.0.0.1:8765"]
+    OP -->|"or runs the command line"| CLI["python main.py"]
+    UI -->|"starts a child process with DEPULSE_SECRET"| PIPE["de-Pulse pipeline<br/>depulse/cli.py"]
+    CLI --> PIPE
+    IN[("Input folder<br/>original records")] -->|"read only"| PIPE
+    PIPE --> OUT[("Output folder<br/>sanitized/, report.json,<br/>records.jsonl, quarantine/")]
+    OUT -->|"release ZIP, shared by the hospital"| R(["Researchers and<br/>public health teams"])
+    NET["Network"] -.-x|"sockets blocked"| PIPE

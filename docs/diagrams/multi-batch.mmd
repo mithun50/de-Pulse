@@ -1,0 +1,11 @@
+%% name: multi-batch
+flowchart TD
+    K[("One secret kept by the hospital")] --> R1["Batch 1: patient with UHID only"]
+    K --> R2["Batch 2: same patient, same UHID only"]
+    K --> R3["Batch 3: same patient, UHID and Aadhaar"]
+    R1 --> C1["canonical key mrn:UHID"]
+    R2 --> C2["canonical key mrn:UHID"]
+    R3 --> C3["canonical key aadhaar:..."]
+    C1 --> P1["PSN-A"]
+    C2 --> P2["PSN-A: joins batch 1"]
+    C3 --> P3["PSN-B: does not join"]

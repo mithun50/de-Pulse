@@ -1,0 +1,20 @@
+%% name: operator-workflow
+flowchart TD
+    A["Start the console<br/>python -m depulse_web --open"] --> B["New run"]
+    B --> C{"Which records?"}
+    C -->|"try it"| D["Practice data set"]
+    C -->|"real batch"| E["Files, a folder or one ZIP"]
+    D --> F["Enter or generate the secret key,<br/>keep a copy"]
+    E --> F
+    F --> G["Run de-Pulse"]
+    G --> H["Watch the stages"]
+    H --> I{"Finished?"}
+    I -->|"failed"| J["Read the error, fix the input,<br/>run again"]
+    I -->|"done"| K["Overview: released, held back,<br/>patients, identifiers"]
+    K --> L["Files: open files, compare<br/>original and released"]
+    L --> M["Patients: check that records<br/>are joined correctly"]
+    M --> N{"Practice run?"}
+    N -->|"yes"| O["Privacy check:<br/>answer key and attacks"]
+    N -->|"no"| P["Download the release ZIP"]
+    O --> P
+    P --> Q["Optional: delete the run<br/>to remove the uploaded copy"]

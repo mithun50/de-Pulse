@@ -1,0 +1,8 @@
+%% name: cli-workflow
+flowchart TD
+    A["pip install -r requirements.txt"] --> B["Set DEPULSE_SECRET"]
+    B --> C["python main.py --input in --output out<br/>optional: --policy, --progress"]
+    C --> D{"Exit code"}
+    D -->|"2"| E["Secret missing, input missing,<br/>or output inside input"]
+    D -->|"0"| F["One line of counts on stdout"]
+    F --> G["out/sanitized, report.json,<br/>records.jsonl, quarantine/"]

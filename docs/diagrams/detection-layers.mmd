@@ -1,0 +1,11 @@
+%% name: detection-layers
+flowchart TD
+    T["Slot text"] --> N["Normalize<br/>NFKC, invisible characters, homoglyphs,<br/>Indic digits, decoded escapes"]
+    N --> P["1 Protect layer<br/>doctors, drugs and doses, vitals, labs,<br/>ICD codes, wards, hospitals"]
+    P --> I["2 Identifiers<br/>Aadhaar, ABHA, phones, PAN, e-mail,<br/>insurance, labelled IDs"]
+    I --> SH["3 Learned ID shapes"]
+    SH --> FS["4 Field semantics<br/>typed headers and keys"]
+    FS --> CN["5 Context names<br/>labels, relation markers, honorifics,<br/>postpositions, gazetteer pairs"]
+    CN --> AD["6 Addresses<br/>house, mohalla, landmark,<br/>village, tehsil, PIN"]
+    AD --> EN["7 Encoded payloads<br/>base64 and hex with PII"]
+    EN --> SP(["Spans with type and role<br/>(patient, relative, other)"])

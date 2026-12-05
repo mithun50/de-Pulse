@@ -1,0 +1,5 @@
+# Demo video tooling only (tools/video/). Never needed by the pipeline or the console.
+-r requirements-ui.txt
+playwright>=1.45          # drives the installed Chrome and records the screen
+edge-tts>=6.1             # free neural text-to-speech (sends only the narration text)
+imageio-ffmpeg>=0.5       # a static ffmpeg binary for cutting and mixing

@@ -1,0 +1,4 @@
+uhid,patient_name,age,gender,phone,village,district,pin,visit_date,diagnosis,bp,fbs_mg_dl
+LKO-552871,Meena Kumari Yadav,47,F,9415023876,Bakshi Ka Talab,Lucknow,226201,03-11-2026,Type 2 diabetes mellitus,138/88,162
+LKO-552904,Harish Chandra Tripathi,62,M,9839117420,Malihabad,Lucknow,226102,04-11-2026,Essential hypertension,152/96,104
+LKO-553017,Nazia Parveen,29,F,7398820145,Gosainganj,Lucknow,226501,05-11-2026,Iron deficiency anaemia,108/70,91

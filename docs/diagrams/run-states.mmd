@@ -1,0 +1,10 @@
+%% name: run-states
+stateDiagram-v2
+    [*] --> queued: run created (job.json written)
+    queued --> running: start()
+    running --> done: pipeline exit 0 and, for practice runs, evaluation written
+    running --> failed: pipeline exit code not 0, or an error
+    queued --> failed: server stopped before the run ended
+    running --> failed: server stopped during the run (marked on next start)
+    done --> [*]: deleted from Runs
+    failed --> [*]: deleted from Runs

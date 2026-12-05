@@ -1,0 +1,11 @@
+%% name: attacker-model
+flowchart LR
+    REL[("Release<br/>sanitized/, records.jsonl")] --> ATK{"Attacker"}
+    REG[("Registry and<br/>leaked contacts")] --> ATK
+    KF[("Known facts<br/>visit date, hospital,<br/>condition")] --> ATK
+    ATK --> A1["A1 direct exposure"]
+    ATK --> A23["A2/A3 record linkage"]
+    ATK --> A4["A4 profile aggregation"]
+    ATK --> A5["A5 targeted attack"]
+    ATK --> A6["A6 pseudonym inversion"]
+    ATK --> A7["A7 cross-release linking"]

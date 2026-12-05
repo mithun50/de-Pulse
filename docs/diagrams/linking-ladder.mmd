@@ -1,0 +1,11 @@
+%% name: linking-ladder
+flowchart TD
+    R["Records with person evidence"] --> X{"Holds several patients?<br/>(index of many UHIDs)"}
+    X -->|"yes"| SKIP(["Not linked"])
+    X -->|"no"| L1["L1: shared strong ID<br/>MRN or UHID, Aadhaar, ABHA,<br/>PAN, insurance, e-mail"]
+    L1 --> L2["L2: shared phone"]
+    L2 --> L3["L3: same full name plus a clue<br/>DOB, relative, or village<br/>with birth year within one"]
+    L3 --> L4["L4: given name plus<br/>the relative's name"]
+    L4 --> U{"Every merge:<br/>conflict on pooled evidence?"}
+    U -->|"gender, DOB, Aadhaar, ABHA, PAN,<br/>Aadhaar last 4, incompatible names,<br/>birth years apart"| NO(["Merge refused"])
+    U -->|"no conflict"| YES(["Clusters merged"])

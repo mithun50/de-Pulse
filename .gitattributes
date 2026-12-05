@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+# practice data is byte-exact test input (UTF-16, cp1252, CRLF on purpose): never convert it
+practice/** -text

@@ -1,0 +1,15 @@
+LUCKNOW CITY HOSPITAL
+DISCHARGE SUMMARY
+
+Patient Name: Meena Kumari Yadav        Age/Sex: 47 Yrs/F
+UHID: LKO-552871        IPD No: IPD/26/04412
+W/o Ramesh Yadav
+Address: House No. 41, Gram Bakshi Ka Talab, Distt. Lucknow - 226201
+Mobile: +91 94150 23876
+Date of Admission: 06-11-2026
+Date of Discharge: 09-11-2026
+
+Diagnosis: Type 2 diabetes mellitus with diabetic ketoacidosis (E11.1)
+Treatment: IV fluids, insulin infusion, potassium replacement.
+Discharge medication: Tab Metformin 500 mg BD, Inj Glargine 14 units HS.
+Advice: Review in OPD after 2 weeks with FBS and HbA1c.

@@ -1,0 +1,11 @@
+sample_id,uhid,patient_name,mobile,collected_on,test,result,unit,reference_range,remarks
+LAB-88101,BLR-305118,Manjunath Gowda,9845021173,03-11-2026,HbA1c,8.4,%,4.0-5.6,Sample drawn fasting. Report to wife Lakshmamma.
+LAB-88102,BLR-305118,Manjunath Gowda,9845021173,03-11-2026,Fasting blood sugar,174,mg/dL,70-100,
+LAB-88103,BLR-305409,Rekha Hegde,7760218834,05-11-2026,Haemoglobin,7.2,g/dL,12.0-15.0,Mother Saraswathi Hegde to collect report.
+LAB-88104,BLR-305409,Rekha Hegde,7760218834,05-11-2026,Serum ferritin,6,ng/mL,15-150,
+LAB-88105,BLR-305512,Chinnappa,6361045528,06-11-2026,Serum creatinine,2.8,mg/dL,0.7-1.3,Came from Thimmanahalli village.
+LAB-88106,BLR-305512,Chinnappa,6361045528,06-11-2026,eGFR,38,mL/min/1.73m2,>90,
+LAB-88107,BLR-305588,Ananya Iyer,9611207734,07-11-2026,Platelet count,"62,000",/uL,"1,50,000-4,50,000",Father Subramanian Iyer informed by phone.
+LAB-88108,BLR-305588,Ananya Iyer,9611207734,07-11-2026,Dengue NS1 antigen,Positive,,Negative,
+LAB-88109,BLR-305619,Farzana Begum,8147730295,08-11-2026,TSH,14.2,mIU/L,0.4-4.0,
+LAB-88110,BLR-305455,Venkatesh Rao K,9448107752,05-11-2026,LDL cholesterol,162,mg/dL,<100,Daughter Divya Rao asked for a copy.

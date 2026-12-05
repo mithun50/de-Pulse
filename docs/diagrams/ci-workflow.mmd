@@ -1,0 +1,19 @@
+%% name: ci-workflow
+flowchart TD
+    TR["push to main or pull request"] --> T1
+    TR --> T2
+    subgraph T1["Job: test (Python 3.10, 3.11, 3.12, 3.13)"]
+        a1["Checkout, set up Python"] --> a2["Install requirements-dev.txt"]
+        a2 --> a3["Unit and end-to-end tests<br/>python -m pytest -q"]
+        a3 --> a4["Quality gate on the practice data"]
+        a4 --> a5["Quality gate on chaos seeds 7 and 11"]
+        a5 --> a6["Quality gate on chaos seeds 21 to 40"]
+        a6 --> a7["Adversarial set, seed 3,<br/>must not leak"]
+        a7 --> a8["Determinism: same secret same bytes,<br/>new secret new pseudonyms"]
+    end
+    subgraph T2["Job: runtime-only-install (Python 3.10)"]
+        b1["Checkout, set up Python"] --> b2["Fresh venv with requirements.txt only"]
+        b2 --> b3["Run main.py on the practice data"]
+        b3 --> b4["practice/validate_output.py"]
+        b4 --> b5["Print counts, timing, resources"]
+    end

@@ -1,0 +1,15 @@
+%% name: two-pass
+flowchart LR
+    subgraph P1["Pass 1: understand"]
+        A["Ingest"] --> B["Learn"] --> C["Detect"] --> D["Evidence"]
+    end
+    subgraph G["Global decisions"]
+        E["Link patients"] --> F["Privacy plan<br/>per patient"]
+    end
+    subgraph P2["Pass 2: write"]
+        H["Propagate names"] --> I["Rewrite"] --> J{"Leak gate"}
+    end
+    D --> E
+    F --> H
+    J -->|"clean"| K[("sanitized/")]
+    J -->|"still dirty"| Q[("quarantine/")]

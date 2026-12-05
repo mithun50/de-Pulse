@@ -1,0 +1,4 @@
+claim_id,uhid,beneficiary_name,scheme,insurance_id,pan,amount_inr,procedure,claim_date
+CLM-55012,LKO-771590,Arjun Singh Chauhan,PMJAY,PMJAY-UP-0094417731,BQKPC4481M,38500,Open reduction internal fixation right radius,15-11-2026
+CLM-55019,BBK-20931,Kamlesh Kumar Yadav,PMJAY,PMJAY-UP-0094418802,,24300,COPD exacerbation medical management,19-11-2026
+CLM-55027,LKO-771322,Mohd. Irfan Qureshi,Private,STAR-HLT-88201457,AKTPQ7712L,41200,Dengue fever inpatient care,10-11-2026

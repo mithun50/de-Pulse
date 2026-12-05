@@ -1,0 +1,11 @@
+%% name: rule-change
+flowchart TD
+    A["Write a failing unit test with a<br/>synthetic sentence (tests/test_detect.py)"] --> B["Change the detector<br/>(depulse/detect/)"]
+    B --> C["pytest -q"]
+    C --> D["ci_gate on the practice data:<br/>0 leaks, kept and recall floors"]
+    D --> E["ci_gate on chaos seeds 7, 11 and 21 to 40"]
+    E --> F["A fresh, unused chaos seed"]
+    F --> G["Adversarial set seed 3 --verify"]
+    G --> H{"All clean and<br/>medical values kept?"}
+    H -->|"no"| B
+    H -->|"yes"| I["Commit"]

@@ -1,0 +1,34 @@
+%% name: console-run-sequence
+sequenceDiagram
+    autonumber
+    participant B as Browser
+    participant A as FastAPI app (app.py)
+    participant J as JobStore (jobs.py)
+    participant P as main.py child process
+    participant E as check_dev.py and redteam.py
+    participant D as runs/ui/id on disk
+    B->>A: POST /api/runs (secret, source, files, paths)
+    A->>J: create_practice, create_upload or create_archive
+    J->>D: job.json, input/ (uploads only)
+    A->>J: start(job, secret)
+    A-->>B: run id (status running)
+    J->>P: main.py --progress --input --output, DEPULSE_SECRET in env only
+    loop every stage
+        P-->>J: stderr "stage: name"
+        J->>D: job.json (stage)
+    end
+    P->>D: output/sanitized, report.json, records.jsonl, quarantine
+    P-->>J: exit code and one line of counts
+    opt practice data set
+        J->>E: check_dev.py --output, then redteam.py --json
+        E-->>J: answer key numbers, attack results
+        J->>D: eval.json
+    end
+    J->>D: job.json (done or failed)
+    loop every 700 ms until finished
+        B->>A: GET /api/runs/id
+        A-->>B: status and stage
+    end
+    B->>A: GET /api/runs/id, /files, /files/i, /patients, /report
+    A->>D: read report.json, records.jsonl, sanitized/, input/
+    A-->>B: summary, file list, before and after diff, patients
