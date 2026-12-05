@@ -30,7 +30,7 @@ if (-not $tunnelHost) { Write-Host "The tunnel did not start; see $log"; Stop-Pr
 
 try {
     Write-Host "Send testers the https link below."
-    & .venv\Scripts\python.exe -m depulse_web --port $Port --runs-dir $RunsDir --public-host $tunnelHost
+    & .venv\Scripts\python.exe -u -m depulse_web --port $Port --runs-dir $RunsDir --public-host $tunnelHost
 }
 finally {
     Stop-Process -Id $tunnel.Id -ErrorAction SilentlyContinue

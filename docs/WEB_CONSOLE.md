@@ -209,7 +209,7 @@ cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8765          # prints
 Or do both in one step (prints the link; Ctrl+C stops both):
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File toolsshare_console.ps1
+powershell -ExecutionPolicy Bypass -File tools\share_console.ps1
 ```
 
 Send testers the `https://<name>.trycloudflare.com/?token=...` link it prints. Rules:
