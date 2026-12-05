@@ -195,3 +195,19 @@ originals** (twice). The file list then uses the cleaned file names, so no origi
 More: [architecture](ARCHITECTURE.md), [workflows](WORKFLOWS.md), and the
 [end-to-end test report](e2e/E2E_TEST_REPORT.md) (taken before the wording was simplified, so its
 screenshots show older labels).
+
+## Sharing the console with testers (tunnel)
+
+The console listens on 127.0.0.1 only. To let testers elsewhere use it, run a tunnel and name its
+host so the host check accepts it. Every request still needs the token link.
+
+```powershell
+cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8765          # prints https://<name>.trycloudflare.com
+.venv\Scripts\python -m depulse_web --runs-dir runs/judges --public-host <name>.trycloudflare.com
+```
+
+Send testers the `https://<name>.trycloudflare.com/?token=...` link it prints. Rules:
+
+* Dummy data only (`data/`, `samples/`): anyone holding the link can see uploaded originals.
+* The link dies when the console restarts (new token) or the tunnel stops (new name).
+* Stop both after the session.

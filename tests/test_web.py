@@ -188,6 +188,19 @@ def test_dns_rebinding_host_refused(client):
     assert client.get("/api/info").status_code == 200
 
 
+def test_tunnel_host_needs_token_and_keeps_origin_check():
+    tun = "abc-def.trycloudflare.com"
+    c = TestClient(create_app(jobs.JobStore(), token="t0ken-xyz", allowed_hosts=("testserver", tun)),
+                   base_url=f"https://{tun}")
+    assert c.get("/api/info").status_code == 401                         # tunnel host, no token
+    assert c.get("/?token=wrong", follow_redirects=False).status_code != 303
+    assert c.get("/?token=t0ken-xyz", follow_redirects=False).status_code == 303
+    assert c.get("/api/info").status_code == 200
+    form = {"secret": SECRET, "source": "practice"}
+    assert c.post("/api/runs", data=form, headers={"origin": "https://evil.trycloudflare.com"}).status_code == 403
+    assert c.get("/api/info", headers={"host": "other.trycloudflare.com"}).status_code == 400
+
+
 def test_cross_site_writes_refused(client):
     form = {"secret": SECRET, "source": "practice"}
     assert client.post("/api/runs", data=form, headers={"origin": "http://evil.example"}).status_code == 403
